@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Volejbalový zápis a statistiky pro trenéry. Funguje i offline.">
+  <title>Volejbal Scout</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#domu" aria-label="Volejbal Scout – domů">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>VOLEJBAL</strong><small>SCOUT · COACH DESK</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill" id="connectionStatus"><i></i> ONLINE</span>
+        <button class="icon-btn" id="installBtn" hidden title="Přidat aplikaci na plochu" aria-label="Přidat aplikaci na plochu">＋</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow" id="dateLabel">TRENÉRSKÝ DENÍK</p>
+          <h1 id="pageTitle">Přehled týmu</h1>
+        </div>
+        <div class="heading-mark">VS<span>01</span></div>
+      </div>
+
+      <nav class="tabs" aria-label="Hlavní navigace">
+        <button class="tab active" data-tab="domu"><span>▦</span> Přehled</button>
+        <button class="tab" data-tab="hriste"><span>⌗</span> Hřiště</button>
+        <button class="tab" data-tab="hraci"><span>♟</span> Hráči</button>
+        <button class="tab" data-tab="statistiky"><span>▥</span> Statistiky</button>
+      </nav>
+
+      <section id="view" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer-note">
+      <span>VOLEJBAL SCOUT</span><span>DATA ZŮSTÁVAJÍ V TOMTO ZAŘÍZENÍ</span>
+    </footer>
+  </div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
